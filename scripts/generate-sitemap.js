@@ -2,11 +2,14 @@
 /**
  * Regenerates sitemap.xml from the public/ build.
  * Skips noindex pages, 404 and redirect sources.
+ * <lastmod> is the date of the last commit that touched the page source,
+ * so commit content changes before regenerating.
  *
  * Usage: npm run build && node scripts/generate-sitemap.js
  */
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const PUBLIC = path.join(ROOT, "public");
@@ -21,17 +24,33 @@ function priority(route) {
   return route.split("/").length === 2 ? "0.8" : "0.6";
 }
 
-const routes = fs
+// Date (YYYY-MM-DD) of the last commit that touched the page source, or null.
+function lastmod(file) {
+  try {
+    const date = execFileSync("git", ["log", "-1", "--format=%cs", "--", file], { cwd: ROOT, encoding: "utf8" }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+  } catch {
+    return null;
+  }
+}
+
+const pages = fs
   .readdirSync(PUBLIC, { recursive: true })
   .filter((file) => file.endsWith(".html"))
   .filter((file) => !/<meta[^>]+noindex/i.test(fs.readFileSync(path.join(PUBLIC, file), "utf8")))
-  .map((file) => "/" + file.replace(/(^|\/)index\.html$/, "").replace(/\.html$/, ""))
-  .map((route) => (route.length > 1 ? route.replace(/\/$/, "") : route))
-  .filter((route) => route !== "/404" && !redirected.has(route))
-  .sort((a, b) => priority(b) - priority(a) || a.localeCompare(b));
+  .map((file) => {
+    const route = "/" + file.replace(/(^|\/)index\.html$/, "").replace(/\.html$/, "");
+    return { file, route: route.length > 1 ? route.replace(/\/$/, "") : route };
+  })
+  .filter(({ route }) => route !== "/404" && !redirected.has(route))
+  .sort((a, b) => priority(b.route) - priority(a.route) || a.route.localeCompare(b.route));
+const routes = pages.map(({ route }) => route);
 
-const urls = routes
-  .map((route) => `  <url>\n    <loc>${SITE}${route === "/" ? "/" : route}</loc>\n    <priority>${priority(route)}</priority>\n  </url>`)
+const urls = pages
+  .map(({ file, route }) => {
+    const date = lastmod(file);
+    return `  <url>\n    <loc>${SITE}${route === "/" ? "/" : route}</loc>\n${date ? `    <lastmod>${date}</lastmod>\n` : ""}    <priority>${priority(route)}</priority>\n  </url>`;
+  })
   .join("\n");
 
 fs.writeFileSync(
