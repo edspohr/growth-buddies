@@ -22,6 +22,7 @@ Repo de trabajo: ~/dev/growth-buddies (fuera de iCloud). No usar ~/Documents/web
 - 2026-11-01. Destinos de redirect sin slash final para cumplir un solo salto. Se agregó /soluciones/catalogo porque cleanUrls lo genera.
 - 2026-11-01. dist/output.css deja de versionarse. CSS se compila en public/dist/. npm run watch sigue escribiendo dist/ para desarrollo local.
 - 2026-11-01. scripts/generate-sitemap.js no existe, aunque sitemap.xml lo cita. Crearlo antes de la Etapa 5.
+- 2026-12-16. La página de Edmundo enlaza a spohr.cl, su sitio de capacitaciones: un párrafo visible («También capacita y acompaña a equipos de empresas y universidades en el uso de la IA: spohr.cl») y spohr.cl en el sameAs de su Person, aquí y en el fundador del home. Pedido de Edmundo («Agrega el enlace a spohr.cl en Growth Buddies»). Razón: que buscadores y asistentes de IA reconozcan a la misma persona en ambos sitios; spohr.cl ya enlaza a esta página. El texto viene de spohr.cl, ya aprobado. El enlace no lleva nofollow.
 
 ## Preguntas abiertas
 4. Revisar en Etapa 5 las páginas que aún hablan de devolución o garantía, y el enfoque de diagnóstico en /servicios, /colombia, /peru y /ecuador.
@@ -91,6 +92,7 @@ Repo de trabajo: ~/dev/growth-buddies (fuera de iCloud). No usar ~/Documents/web
 | 2026-11-02 | Live | Reseñas: sin 5,0, botón a Google; ficha en vivo programada y apagada |
 | 2026-11-02 | Live | Revisión editorial: perfiles corregidos, 20 páginas retiradas con 301, países, metodología, nosotros y FAQ reescritos |
 | 2026-11-04 | Live | Google Ads cuenta solo formularios; el clic en WhatsApp queda como evento contact en GA4 |
+| 2026-12-16 | Live vía GitHub Actions, PR 10 | Enlace a spohr.cl en la página de Edmundo y en su sameAs; aprobado por Edmundo («Sí, únelo y publica») |
 
 ## Punto de partida para evaluar (registrado el 2026-11-04)
 
