@@ -22,6 +22,7 @@ Repo de trabajo: ~/dev/growth-buddies (fuera de iCloud). No usar ~/Documents/web
 - 2026-11-01. Destinos de redirect sin slash final para cumplir un solo salto. Se agregó /soluciones/catalogo porque cleanUrls lo genera.
 - 2026-11-01. dist/output.css deja de versionarse. CSS se compila en public/dist/. npm run watch sigue escribiendo dist/ para desarrollo local.
 - 2026-11-01. scripts/generate-sitemap.js no existe, aunque sitemap.xml lo cita. Crearlo antes de la Etapa 5.
+- 2026-12-16. La página de Edmundo enlaza a spohr.cl, su sitio de capacitaciones: un párrafo visible («También capacita y acompaña a equipos de empresas y universidades en el uso de la IA: spohr.cl») y spohr.cl en el sameAs de su Person, aquí y en el fundador del home. Pedido de Edmundo («Agrega el enlace a spohr.cl en Growth Buddies»). Razón: que buscadores y asistentes de IA reconozcan a la misma persona en ambos sitios; spohr.cl ya enlaza a esta página. El texto viene de spohr.cl, ya aprobado. El enlace no lleva nofollow.
 
 ## Preguntas abiertas
 4. Revisar en Etapa 5 las páginas que aún hablan de devolución o garantía, y el enfoque de diagnóstico en /servicios, /colombia, /peru y /ecuador.
