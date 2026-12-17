@@ -92,6 +92,7 @@ Repo de trabajo: ~/dev/growth-buddies (fuera de iCloud). No usar ~/Documents/web
 | 2026-11-02 | Live | Reseñas: sin 5,0, botón a Google; ficha en vivo programada y apagada |
 | 2026-11-02 | Live | Revisión editorial: perfiles corregidos, 20 páginas retiradas con 301, países, metodología, nosotros y FAQ reescritos |
 | 2026-11-04 | Live | Google Ads cuenta solo formularios; el clic en WhatsApp queda como evento contact en GA4 |
+| 2026-12-16 | Live vía GitHub Actions, PR 10 | Enlace a spohr.cl en la página de Edmundo y en su sameAs; aprobado por Edmundo («Sí, únelo y publica») |
 
 ## Punto de partida para evaluar (registrado el 2026-11-04)
 
